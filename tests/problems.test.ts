@@ -1,0 +1,283 @@
+import { describe, expect, it } from "vitest";
+import { twoSum } from "../src/problems/001-two-sum.js";
+import { isValidParentheses } from "../src/problems/002-valid-parentheses.js";
+import { mergeIntervals, type Interval } from "../src/problems/003-merge-intervals.js";
+import { LRUCache } from "../src/problems/004-lru-cache.js";
+import { numIslands, toGrid } from "../src/problems/005-number-of-islands.js";
+
+describe("001 - Two Sum", () => {
+  it("finds the pair in a basic example", () => {
+    expect(twoSum([2, 7, 11, 15], 9)).toEqual([0, 1]);
+  });
+
+  it("finds a pair that is not at the start", () => {
+    expect(twoSum([3, 2, 4], 6)).toEqual([1, 2]);
+  });
+
+  it("handles duplicate values", () => {
+    expect(twoSum([3, 3], 6)).toEqual([0, 1]);
+    expect(twoSum([2, 5, 5, 11], 10)).toEqual([1, 2]);
+  });
+
+  it("handles negative numbers and zero", () => {
+    expect(twoSum([-3, 4, 3, 90], 0)).toEqual([0, 2]);
+    expect(twoSum([0, 4, 3, 0], 0)).toEqual([0, 3]);
+  });
+
+  it("does not use the same element twice", () => {
+    expect(() => twoSum([3, 2, 4], 6)).not.toThrow();
+    expect(() => twoSum([1, 2, 3], 7)).toThrow();
+  });
+
+  it("throws when no pair exists, including empty and single-element inputs", () => {
+    expect(() => twoSum([], 0)).toThrow();
+    expect(() => twoSum([5], 10)).toThrow();
+    expect(() => twoSum([1, 2, 3], 100)).toThrow();
+  });
+
+  it("does not mutate the input", () => {
+    const nums = [2, 7, 11, 15];
+    twoSum(nums, 9);
+    expect(nums).toEqual([2, 7, 11, 15]);
+  });
+});
+
+describe("002 - Valid Parentheses", () => {
+  it("accepts simple and nested balanced strings", () => {
+    expect(isValidParentheses("()")).toBe(true);
+    expect(isValidParentheses("()[]{}")).toBe(true);
+    expect(isValidParentheses("{[]}")).toBe(true);
+    expect(isValidParentheses("([{}])")).toBe(true);
+  });
+
+  it("treats the empty string as valid", () => {
+    expect(isValidParentheses("")).toBe(true);
+  });
+
+  it("rejects mismatched types", () => {
+    expect(isValidParentheses("(]")).toBe(false);
+    expect(isValidParentheses("([)]")).toBe(false);
+  });
+
+  it("rejects unclosed or extra closing brackets", () => {
+    expect(isValidParentheses("(")).toBe(false);
+    expect(isValidParentheses("(((")).toBe(false);
+    expect(isValidParentheses(")")).toBe(false);
+    expect(isValidParentheses("()]")).toBe(false);
+  });
+
+  it("rejects a single opening or closing bracket", () => {
+    expect(isValidParentheses("[")).toBe(false);
+    expect(isValidParentheses("}")).toBe(false);
+  });
+
+  it("rejects unexpected characters", () => {
+    expect(isValidParentheses("(a)")).toBe(false);
+  });
+});
+
+describe("003 - Merge Intervals", () => {
+  it("merges overlapping intervals", () => {
+    expect(mergeIntervals([[1, 3], [2, 6], [8, 10], [15, 18]])).toEqual([
+      [1, 6],
+      [8, 10],
+      [15, 18],
+    ]);
+  });
+
+  it("merges intervals that touch at an endpoint", () => {
+    expect(mergeIntervals([[1, 4], [4, 5]])).toEqual([[1, 5]]);
+  });
+
+  it("handles unsorted input", () => {
+    expect(mergeIntervals([[8, 10], [1, 3], [15, 18], [2, 6]])).toEqual([
+      [1, 6],
+      [8, 10],
+      [15, 18],
+    ]);
+  });
+
+  it("handles an interval fully contained in another", () => {
+    expect(mergeIntervals([[1, 10], [2, 3], [4, 5]])).toEqual([[1, 10]]);
+  });
+
+  it("handles duplicates", () => {
+    expect(mergeIntervals([[1, 4], [1, 4], [2, 3]])).toEqual([[1, 4]]);
+  });
+
+  it("returns an empty array for empty input", () => {
+    expect(mergeIntervals([])).toEqual([]);
+  });
+
+  it("returns a copy of a single interval", () => {
+    const input: Interval[] = [[5, 7]];
+    const result = mergeIntervals(input);
+    expect(result).toEqual([[5, 7]]);
+    expect(result[0]).not.toBe(input[0]);
+  });
+
+  it("keeps disjoint intervals separate and sorted", () => {
+    expect(mergeIntervals([[5, 6], [1, 2], [3, 4]])).toEqual([
+      [1, 2],
+      [3, 4],
+      [5, 6],
+    ]);
+  });
+
+  it("handles negative bounds", () => {
+    expect(mergeIntervals([[-5, -2], [-3, 0], [1, 2]])).toEqual([
+      [-5, 0],
+      [1, 2],
+    ]);
+  });
+
+  it("does not mutate the input intervals", () => {
+    const input: Interval[] = [[1, 3], [2, 6]];
+    mergeIntervals(input);
+    expect(input).toEqual([[1, 3], [2, 6]]);
+  });
+});
+
+describe("004 - LRU Cache", () => {
+  it("stores and retrieves values", () => {
+    const cache = new LRUCache(2);
+    cache.put(1, 1);
+    cache.put(2, 2);
+    expect(cache.get(1)).toBe(1);
+  });
+
+  it("returns -1 for missing keys and an empty cache", () => {
+    const cache = new LRUCache(2);
+    expect(cache.get(42)).toBe(-1);
+  });
+
+  it("evicts the least recently used key (classic LeetCode sequence)", () => {
+    const cache = new LRUCache(2);
+    cache.put(1, 1);
+    cache.put(2, 2);
+    expect(cache.get(1)).toBe(1);
+    cache.put(3, 3); // evicts key 2
+    expect(cache.get(2)).toBe(-1);
+    cache.put(4, 4); // evicts key 1
+    expect(cache.get(1)).toBe(-1);
+    expect(cache.get(3)).toBe(3);
+    expect(cache.get(4)).toBe(4);
+  });
+
+  it("updating an existing key refreshes its recency", () => {
+    const cache = new LRUCache(2);
+    cache.put(1, 1);
+    cache.put(2, 2);
+    cache.put(1, 10); // key 1 becomes most recent, value updated
+    cache.put(3, 3); // evicts key 2
+    expect(cache.get(2)).toBe(-1);
+    expect(cache.get(1)).toBe(10);
+    expect(cache.get(3)).toBe(3);
+  });
+
+  it("a get refreshes recency but a miss does not change anything", () => {
+    const cache = new LRUCache(3);
+    cache.put(1, 1);
+    cache.put(2, 2);
+    cache.put(3, 3);
+    cache.get(99);
+    expect(cache.keysMostRecentFirst()).toEqual([3, 2, 1]);
+    cache.get(1);
+    expect(cache.keysMostRecentFirst()).toEqual([1, 3, 2]);
+  });
+
+  it("works with capacity 1", () => {
+    const cache = new LRUCache(1);
+    cache.put(1, 1);
+    cache.put(2, 2);
+    expect(cache.get(1)).toBe(-1);
+    expect(cache.get(2)).toBe(2);
+    expect(cache.size).toBe(1);
+  });
+
+  it("never exceeds capacity and keeps correct order under many writes", () => {
+    const cache = new LRUCache<number, number>(3);
+    for (let i = 1; i <= 10; i++) cache.put(i, i * 10);
+    expect(cache.size).toBe(3);
+    expect(cache.keysMostRecentFirst()).toEqual([10, 9, 8]);
+    expect(cache.get(7)).toBe(-1);
+  });
+
+  it("supports string keys via generics", () => {
+    const cache = new LRUCache<string, string>(2);
+    cache.put("a", "A");
+    cache.put("b", "B");
+    cache.get("a");
+    cache.put("c", "C");
+    expect(cache.get("b")).toBe(-1);
+    expect(cache.get("a")).toBe("A");
+  });
+
+  it("rejects invalid capacities", () => {
+    expect(() => new LRUCache(0)).toThrow();
+    expect(() => new LRUCache(-1)).toThrow();
+    expect(() => new LRUCache(1.5)).toThrow();
+  });
+});
+
+describe("005 - Number of Islands", () => {
+  it("counts a single island", () => {
+    expect(
+      numIslands(toGrid(["11110", "11010", "11000", "00000"])),
+    ).toBe(1);
+  });
+
+  it("counts multiple islands", () => {
+    expect(
+      numIslands(toGrid(["11000", "11000", "00100", "00011"])),
+    ).toBe(3);
+  });
+
+  it("does not connect diagonal land cells", () => {
+    expect(numIslands(toGrid(["10", "01"]))).toBe(2);
+  });
+
+  it("returns 0 for an empty grid", () => {
+    expect(numIslands([])).toBe(0);
+    expect(numIslands([[]])).toBe(0);
+  });
+
+  it("returns 0 for an all-water grid", () => {
+    expect(numIslands(toGrid(["000", "000"]))).toBe(0);
+  });
+
+  it("handles single cells", () => {
+    expect(numIslands(toGrid(["1"]))).toBe(1);
+    expect(numIslands(toGrid(["0"]))).toBe(0);
+  });
+
+  it("handles single row and single column grids", () => {
+    expect(numIslands(toGrid(["10101"]))).toBe(3);
+    expect(numIslands(toGrid(["1", "0", "1", "1"]))).toBe(2);
+  });
+
+  it("counts a fully connected grid as one island", () => {
+    expect(numIslands(toGrid(["111", "111", "111"]))).toBe(1);
+  });
+
+  it("handles disconnected grids with complex shapes", () => {
+    expect(
+      numIslands(toGrid(["10111", "10101", "11101"])),
+    ).toBe(1);
+    expect(
+      numIslands(toGrid(["10001", "00000", "10001"])),
+    ).toBe(4);
+  });
+
+  it("handles a large grid without stack overflow", () => {
+    const size = 300;
+    const grid = Array.from({ length: size }, () => Array<"1">(size).fill("1"));
+    expect(numIslands(grid)).toBe(1);
+  });
+
+  it("does not mutate the input grid", () => {
+    const grid = toGrid(["11", "01"]);
+    numIslands(grid);
+    expect(grid).toEqual(toGrid(["11", "01"]));
+  });
+});
