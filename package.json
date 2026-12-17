@@ -1,0 +1,22 @@
+{
+  "name": "dsa-typescript",
+  "version": "1.0.0",
+  "description": "Data Structures & Algorithms solutions in TypeScript with unit tests and complexity analysis.",
+  "author": "Sri Hari Duraisamy",
+  "license": "MIT",
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Sri1529/dsa-typescript.git"
+  },
+  "scripts": {
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "build": "tsc -p tsconfig.json --outDir dist"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "typescript": "^5.7.0",
+    "vitest": "^2.1.0"
+  }
+}
