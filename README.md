@@ -18,8 +18,9 @@ A growing collection of **Data Structures & Algorithms** solutions written in **
 | 003 | Merge Intervals | Intervals | Medium | O(n log n) | O(n) | [003-merge-intervals.ts](src/problems/003-merge-intervals.ts) |
 | 004 | LRU Cache | Design (Hash Map + Doubly Linked List) | Medium | O(1) per op | O(capacity) | [004-lru-cache.ts](src/problems/004-lru-cache.ts) |
 | 005 | Number of Islands | Graphs (BFS) | Medium | O(m·n) | O(m·n) | [005-number-of-islands.ts](src/problems/005-number-of-islands.ts) |
+| 006 | Longest Substring Without Repeating Characters | Sliding Window | Medium | O(n) | O(min(n, k)) | [006-longest-substring-without-repeating-characters.ts](src/problems/006-longest-substring-without-repeating-characters.ts) |
 
-**Solved: 5** · Easy: 2 · Medium: 3 · Hard: 0
+**Solved: 6** · Easy: 2 · Medium: 4 · Hard: 0
 
 ## Project Structure
 
