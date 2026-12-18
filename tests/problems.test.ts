@@ -4,6 +4,7 @@ import { isValidParentheses } from "../src/problems/002-valid-parentheses.js";
 import { mergeIntervals, type Interval } from "../src/problems/003-merge-intervals.js";
 import { LRUCache } from "../src/problems/004-lru-cache.js";
 import { numIslands, toGrid } from "../src/problems/005-number-of-islands.js";
+import { lengthOfLongestSubstring } from "../src/problems/006-longest-substring-without-repeating-characters.js";
 
 describe("001 - Two Sum", () => {
   it("finds the pair in a basic example", () => {
@@ -279,5 +280,33 @@ describe("005 - Number of Islands", () => {
     const grid = toGrid(["11", "01"]);
     numIslands(grid);
     expect(grid).toEqual(toGrid(["11", "01"]));
+  });
+});
+
+describe("006 - Longest Substring Without Repeating Characters", () => {
+  it("finds the longest unique substring in classic examples", () => {
+    expect(lengthOfLongestSubstring("abcabcbb")).toBe(3);
+    expect(lengthOfLongestSubstring("bbbbb")).toBe(1);
+    expect(lengthOfLongestSubstring("pwwkew")).toBe(3);
+  });
+
+  it("handles empty and single-character strings", () => {
+    expect(lengthOfLongestSubstring("")).toBe(0);
+    expect(lengthOfLongestSubstring("a")).toBe(1);
+  });
+
+  it("handles strings with all unique characters", () => {
+    expect(lengthOfLongestSubstring("abcdef")).toBe(6);
+  });
+
+  it("handles overlapping repeats without moving left backward", () => {
+    expect(lengthOfLongestSubstring("dvdf")).toBe(3);
+    expect(lengthOfLongestSubstring("abba")).toBe(2);
+    expect(lengthOfLongestSubstring("tmmzuxt")).toBe(5);
+  });
+
+  it("handles spaces and punctuation", () => {
+    expect(lengthOfLongestSubstring("a b c a")).toBe(3);
+    expect(lengthOfLongestSubstring("!@# !@#")).toBe(4);
   });
 });
