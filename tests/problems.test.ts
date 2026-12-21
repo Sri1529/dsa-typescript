@@ -5,6 +5,8 @@ import { mergeIntervals, type Interval } from "../src/problems/003-merge-interva
 import { LRUCache } from "../src/problems/004-lru-cache.js";
 import { numIslands, toGrid } from "../src/problems/005-number-of-islands.js";
 import { lengthOfLongestSubstring } from "../src/problems/006-longest-substring-without-repeating-characters.js";
+import { coinChange } from "../src/problems/007-coin-change.js";
+
 
 describe("001 - Two Sum", () => {
   it("finds the pair in a basic example", () => {
@@ -310,3 +312,65 @@ describe("006 - Longest Substring Without Repeating Characters", () => {
     expect(lengthOfLongestSubstring("!@# !@#")).toBe(4);
   });
 });
+
+describe("007 - Coin Change", () => {
+  it("finds the minimum number of coins in classic examples", () => {
+    expect(coinChange([1, 2, 5], 11)).toBe(3);
+    expect(coinChange([2, 5, 10, 1], 27)).toBe(4);
+  });
+
+  it("handles cases where greedy fails", () => {
+    expect(coinChange([1, 3, 4], 6)).toBe(2);
+    expect(coinChange([186, 419, 83, 408], 6249)).toBe(20);
+  });
+
+  it("returns 0 when amount is 0", () => {
+    expect(coinChange([1, 2, 5], 0)).toBe(0);
+    expect(coinChange([], 0)).toBe(0);
+  });
+
+  it("returns -1 when amount cannot be formed", () => {
+    expect(coinChange([2], 3)).toBe(-1);
+    expect(coinChange([], 5)).toBe(-1);
+    expect(coinChange([5, 10], 3)).toBe(-1);
+  });
+
+  it("throws for negative or non-integer amounts", () => {
+    expect(() => coinChange([1, 2], -1)).toThrow(RangeError);
+    expect(() => coinChange([1, 2], 2.5)).toThrow(RangeError);
+  });
+
+  it("does not mutate the input coins array", () => {
+    const coins = [5, 1, 2];
+    coinChange(coins, 11);
+    expect(coins).toEqual([5, 1, 2]);
+  });
+});
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
