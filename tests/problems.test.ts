@@ -6,6 +6,7 @@ import { LRUCache } from "../src/problems/004-lru-cache.js";
 import { numIslands, toGrid } from "../src/problems/005-number-of-islands.js";
 import { lengthOfLongestSubstring } from "../src/problems/006-longest-substring-without-repeating-characters.js";
 import { coinChange } from "../src/problems/007-coin-change.js";
+import { Trie } from "../src/problems/008-implement-trie.js";
 
 
 describe("001 - Two Sum", () => {
@@ -346,6 +347,90 @@ describe("007 - Coin Change", () => {
     expect(coins).toEqual([5, 1, 2]);
   });
 });
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+describe("008 - Implement Trie (Prefix Tree)", () => {
+  it("inserts words and distinguishes exact matches from prefixes", () => {
+    const trie = new Trie();
+    trie.insert("apple");
+    expect(trie.search("apple")).toBe(true);
+    expect(trie.search("app")).toBe(false);
+    expect(trie.startsWith("app")).toBe(true);
+
+    trie.insert("app");
+    expect(trie.search("app")).toBe(true);
+  });
+
+  it("handles multiple overlapping words", () => {
+    const trie = new Trie();
+    for (const word of ["car", "card", "care", "cat", "dog"]) {
+      trie.insert(word);
+    }
+    expect(trie.search("car")).toBe(true);
+    expect(trie.search("card")).toBe(true);
+    expect(trie.search("ca")).toBe(false);
+    expect(trie.startsWith("ca")).toBe(true);
+    expect(trie.startsWith("do")).toBe(true);
+    expect(trie.startsWith("bat")).toBe(false);
+  });
+
+  it("returns false for lookups on an empty trie", () => {
+    const trie = new Trie();
+    expect(trie.search("hello")).toBe(false);
+    expect(trie.startsWith("h")).toBe(false);
+    expect(trie.startsWith("")).toBe(true);
+    expect(trie.search("")).toBe(false);
+  });
+
+  it("supports inserting the empty string and duplicate words", () => {
+    const trie = new Trie();
+    trie.insert("");
+    expect(trie.search("")).toBe(true);
+
+    trie.insert("node");
+    trie.insert("node");
+    expect(trie.search("node")).toBe(true);
+    expect(trie.startsWith("nod")).toBe(true);
+  });
+});
+
+
+
+
+
+
+
+
+
+
+
 
 
 
