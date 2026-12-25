@@ -20,8 +20,9 @@ A growing collection of **Data Structures & Algorithms** solutions written in **
 | 005 | Number of Islands | Graphs (BFS) | Medium | O(m·n) | O(m·n) | [005-number-of-islands.ts](src/problems/005-number-of-islands.ts) |
 | 006 | Longest Substring Without Repeating Characters | Sliding Window | Medium | O(n) | O(min(n, k)) | [006-longest-substring-without-repeating-characters.ts](src/problems/006-longest-substring-without-repeating-characters.ts) |
 | 007 | Coin Change | Dynamic Programming | Medium | O(amount · n) | O(amount) | [007-coin-change.ts](src/problems/007-coin-change.ts) |
+| 008 | Implement Trie (Prefix Tree) | Trie | Medium | O(m) per op | O(total chars) | [008-implement-trie.ts](src/problems/008-implement-trie.ts) |
 
-**Solved: 7** · Easy: 2 · Medium: 5 · Hard: 0
+**Solved: 8** · Easy: 2 · Medium: 6 · Hard: 0
 
 ## Project Structure
 
