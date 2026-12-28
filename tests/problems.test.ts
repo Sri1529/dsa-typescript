@@ -7,6 +7,7 @@ import { numIslands, toGrid } from "../src/problems/005-number-of-islands.js";
 import { lengthOfLongestSubstring } from "../src/problems/006-longest-substring-without-repeating-characters.js";
 import { coinChange } from "../src/problems/007-coin-change.js";
 import { Trie } from "../src/problems/008-implement-trie.js";
+import { findKthLargest, MinHeap } from "../src/problems/009-kth-largest-element-in-an-array.js";
 
 
 describe("001 - Two Sum", () => {
@@ -421,41 +422,53 @@ describe("008 - Implement Trie (Prefix Tree)", () => {
   });
 });
 
+describe("009 - Kth Largest Element in an Array", () => {
+  it("returns the kth largest in basic examples", () => {
+    expect(findKthLargest([3, 2, 1, 5, 6, 4], 2)).toBe(5);
+    expect(findKthLargest([3, 2, 3, 1, 2, 4, 5, 5, 6], 4)).toBe(4);
+  });
 
+  it("counts duplicates as separate elements", () => {
+    expect(findKthLargest([7, 7, 7, 1], 3)).toBe(7);
+    expect(findKthLargest([2, 2, 1], 3)).toBe(1);
+  });
 
+  it("handles k = 1, k = n and a single element", () => {
+    expect(findKthLargest([4, 9, 1], 1)).toBe(9);
+    expect(findKthLargest([4, 9, 1], 3)).toBe(1);
+    expect(findKthLargest([42], 1)).toBe(42);
+  });
 
+  it("works with negative numbers", () => {
+    expect(findKthLargest([-1, -5, -3, 0], 2)).toBe(-1);
+  });
 
+  it("matches a sort-based reference on a larger input", () => {
+    const nums = Array.from({ length: 200 }, (_, i) => (i * 37) % 101 - 50);
+    const sorted = [...nums].sort((a, b) => b - a);
+    for (const k of [1, 10, 50, 150, 200]) {
+      expect(findKthLargest(nums, k)).toBe(sorted[k - 1]);
+    }
+  });
 
+  it("throws for an out-of-range k", () => {
+    expect(() => findKthLargest([1, 2, 3], 0)).toThrow(RangeError);
+    expect(() => findKthLargest([1, 2, 3], 4)).toThrow(RangeError);
+    expect(() => findKthLargest([], 1)).toThrow(RangeError);
+  });
+});
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+describe("009 - MinHeap helper", () => {
+  it("pops values in ascending order", () => {
+    const heap = new MinHeap();
+    for (const v of [5, 3, 8, 1, 9, 2]) heap.push(v);
+    const out: number[] = [];
+    while (heap.size > 0) {
+      const v = heap.pop();
+      if (v !== undefined) out.push(v);
+    }
+    expect(out).toEqual([1, 2, 3, 5, 8, 9]);
+    expect(heap.pop()).toBeUndefined();
+    expect(heap.peek()).toBeUndefined();
+  });
+});
