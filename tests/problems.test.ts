@@ -8,6 +8,7 @@ import { lengthOfLongestSubstring } from "../src/problems/006-longest-substring-
 import { coinChange } from "../src/problems/007-coin-change.js";
 import { Trie } from "../src/problems/008-implement-trie.js";
 import { findKthLargest, MinHeap } from "../src/problems/009-kth-largest-element-in-an-array.js";
+import { maxArea } from "../src/problems/010-container-with-most-water.js";
 
 
 describe("001 - Two Sum", () => {
@@ -470,5 +471,38 @@ describe("009 - MinHeap helper", () => {
     expect(out).toEqual([1, 2, 3, 5, 8, 9]);
     expect(heap.pop()).toBeUndefined();
     expect(heap.peek()).toBeUndefined();
+  });
+});
+
+describe("010 - Container With Most Water", () => {
+  it("solves the classic example", () => {
+    expect(maxArea([1, 8, 6, 2, 5, 4, 8, 3, 7])).toBe(49);
+  });
+
+  it("handles the smallest valid input", () => {
+    expect(maxArea([1, 1])).toBe(1);
+    expect(maxArea([4, 0])).toBe(0);
+  });
+
+  it("returns 0 when there are fewer than two lines", () => {
+    expect(maxArea([])).toBe(0);
+    expect(maxArea([5])).toBe(0);
+  });
+
+  it("works for increasing, decreasing and flat heights", () => {
+    expect(maxArea([1, 2, 3, 4, 5])).toBe(6);
+    expect(maxArea([5, 4, 3, 2, 1])).toBe(6);
+    expect(maxArea([3, 3, 3, 3])).toBe(9);
+  });
+
+  it("matches a brute-force reference on a larger input", () => {
+    const height = Array.from({ length: 150 }, (_, i) => (i * 53) % 97);
+    let expected = 0;
+    for (let i = 0; i < height.length; i++) {
+      for (let j = i + 1; j < height.length; j++) {
+        expected = Math.max(expected, Math.min(height[i] ?? 0, height[j] ?? 0) * (j - i));
+      }
+    }
+    expect(maxArea(height)).toBe(expected);
   });
 });
